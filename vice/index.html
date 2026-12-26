@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VICE for macOS – r3Silic0n</title>
+<meta name="claude:search" content="VICE for macOS by r3Silic0n. Presents VICE 3.11, the Commodore emulators with a real Mac interface: what is included, features, first start and download. Retro C64-blue look with pixel lettering and a photo of a laptop running VICE.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VICE 3.11 with a native macOS interface for Apple Silicon: Commodore emulation for macOS in its best form.">
+<meta property="og:title" content="VICE for macOS – r3Silic0n">
+<meta property="og:description" content="Commodore emulation for macOS in its best form.">
+<meta property="og:image" content="https://r3silic0n.github.io/vice/img/vice-macbook-2.jpg">
+<meta name="theme-color" content="#2b2d91">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2d91' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe873' d='M2 1h4v1H2zM5 2h1v1H5zM3 3h3v1H3zM5 4h1v2H5zM2 6h4v1H2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--blue:#2b2d91;--deep:#17184f;--night:#0e0f33;--sky:#b4b6ff;--ink:#fff;--sun:#ffe873}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,nav,.btn,.px{font-family:'Jersey 15','IBM Plex Sans',monospace;font-weight:400}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(44px,6.2vw,74px);line-height:.98;text-wrap:balance}
+h2{font-size:clamp(36px,4.2vw,50px);line-height:1.1;text-wrap:balance}
+h3{font-size:28px;line-height:1.2}
+a{color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1160px;margin:auto}
+.lead{color:#dcddff;font-size:19px;max-width:56ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);padding:0 max(5vw,18px)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:14px 0}
+.logo{font:400 34px/44px 'Jersey 15',monospace;color:#fff;text-decoration:none;margin-right:auto}
+.logo b{color:var(--sun);font-weight:400}
+nav{display:flex;gap:24px;font-size:23px}
+nav a{color:#fff;text-decoration:none;line-height:44px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav a{white-space:nowrap}nav i{display:inline;font-style:normal}
+@media(max-width:620px){nav{order:3;width:100%;gap:16px;justify-content:space-between;font-size:21px}nav .wide{display:none}nav .wide+i{display:inline-block}nav .wide+i::first-letter{text-transform:uppercase}}
+</style>
+<header><div class="in">
+<a class="logo" href="#top" id="top">r3Silic<b>0</b>n</a>
+<nav aria-label="Menu">
+<a href="#vice">VICE</a>
+<a href="#features"><i class="wide">macOS </i><i>features</i></a>
+<a href="#start">First start</a>
+<a href="#about">About</a>
+</nav>
+</div></header>
+
+<style>
+.hero{background:var(--blue);padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(40px,5vw,64px)}
+.hero .txt{display:grid;gap:22px}
+.get{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.btn{display:inline-block;font-size:27px;line-height:1.2;padding:15px 24px;background:var(--sun);color:var(--night);text-decoration:none;box-shadow:5px 5px 0 var(--night)}
+a.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--night)}
+.btn.wait{background:none;color:#fff;box-shadow:inset 0 0 0 2px var(--sky)}
+.need{color:#dcddff;font-size:16px}
+.src{display:flex;flex-wrap:wrap;gap:0 24px}.src a{line-height:44px}.hero .src{margin-top:-14px}
+.photo{position:relative;box-shadow:8px 8px 0 var(--night)}.photo img{display:block;width:100%;height:auto}.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.cur{opacity:0;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:1}}
+@media(max-width:800px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+</style>
+<main>
+<section class="band hero"><div class="in">
+<div class="txt">
+<h1>Commodore emulation for macOS in its best form</h1>
+<p class="lead">VICE 3.11 with a native macOS interface for Apple Silicon: menu bar, settings window, disk and tape panels, drag and drop from the Finder.</p>
+<div class="get" id="get"><span class="btn wait">Download coming soon</span></div>
+<p class="need">macOS 11 or later on an Apple Silicon Mac. Free and open source.</p>
+<p class="src"><a href="https://github.com/r3Silic0n/Vice-MacOS">Source code</a><a href="https://github.com/r3Silic0n/Vice-MacOS/blob/main/macos/README.txt">What’s new</a></p>
+</div>
+<div class="photo"><img src="img/vice-macbook-2.jpg" width="1536" height="1024" alt="VICE, VICE Settings, MacBook Pro"><svg viewBox="0 0 1536 1024" aria-hidden="true"><polygon class="cur" fill="#2c3dec" points="539.9,274.0 555.9,274.5 555.0,291.5 539.0,291.0"/></svg></div>
+</div></section>
+
+<style>
+.vice{background:var(--deep)}
+.vice .top{display:grid;gap:14px;margin-bottom:36px}
+.m{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.m li{background:var(--blue);padding:20px 18px 16px}
+.m b{display:block;font:400 31px/1.1 'Jersey 15',monospace}
+.m span{color:var(--sky);font-size:15px}
+@media(max-width:900px){.m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{margin-top:18px;color:#dcddff}
+</style>
+<section class="band vice" id="vice"><div class="in">
+<div class="top"><h2>Ten programs in one package</h2>
+<p class="lead">Each one is an application of its own with its ROMs built in. Nothing else has to be installed.</p></div>
+<ul class="m">
+<li><b>C64</b><span>x64sc</span></li><li><b>Plus/4, C16</b><span>xplus4</span></li><li><b>C128</b><span>x128</span></li><li><b>VIC-20</b><span>xvic</span></li><li><b>PET</b><span>xpet</span></li>
+<li><b>C64 SuperCPU</b><span>xscpu64</span></li><li><b>C64 DTV</b><span>x64dtv</span></li><li><b>CBM-II 6x0</b><span>xcbm2</span></li><li><b>CBM-II 5x0</b><span>xcbm5x0</span></li><li><b>SID</b><span>vsid</span></li>
+</ul>
+<p class="tools">For the Terminal: c1541, petcat and cartconv.</p>
+</div></section>
+
+<style>
+.feat{background:#f4f3ff;color:var(--deep)}
+.feat .in{display:grid;gap:40px}
+.show{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.rev img{order:1}
+.main{display:grid;gap:28px}.bar{background:#323232;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;box-shadow:0 8px 20px #17184f44}.bar img{display:block;height:36px;width:auto}
+.show img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px #17184f55)}
+.f1 h3{margin-bottom:6px;color:var(--blue)}
+.mac{display:inline-block;margin:0 0 10px;padding:3px 10px 4px;background:var(--sun);color:var(--night);font:400 20px/1.2 'Jersey 15',sans-serif}
+.feat h2+.lead{max-width:72ch;color:var(--deep);margin-top:-26px}
+.hun{background:var(--blue);color:#fff;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hun h3{font-size:34px;margin-bottom:10px}
+.kb{display:grid;gap:6px;font:400 clamp(18px,2.4vw,26px) 'Jersey 15',monospace}
+.kb div{display:flex;gap:6px}
+.kb i{font-style:normal;flex:1 1 0;height:clamp(38px,5vw,52px);display:grid;place-items:center;background:#5a4a3f;border-bottom:5px solid #2a211c;color:#fff}
+.kb .hi{background:var(--sun);color:var(--night);border-color:#b39b2c}
+.kb .w{flex:2.3 1 0;font-size:clamp(15px,1.9vw,20px)}
+@media(max-width:800px){.f{grid-template-columns:minmax(0,1fr);gap:26px}.show{grid-template-columns:minmax(0,1fr)}.rev img{order:0}.bar img{width:100%;height:auto}.bar img+img{width:70%}.hun{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat" id="features"><div class="in">
+<h2>What changed from the official GTK3 and SDL releases?</h2>
+<p class="lead">The best of each, rolled into one: built on the SDL version, with disk and tape panels modelled on GTK3 and the positional keyboard mapping of the old Cocoa version. All of it in a native macOS interface.</p>
+<div class="main"><div class="show"><img src="img/vice-c64.png" width="1655" height="1354" alt="VICE: C64 (x64sc)"><div class="f1"><h3>Status bar</h3><p class="mac">macOS menus and sliders</p><p>Speed, tape, drives, joysticks, picture and sound in one line. The Rec button records video, sound or events, with sound in MP3, FLAC or Ogg too.</p></div></div>
+<div class="bar" aria-hidden="true"><img src="img/bar-left.png" width="500" height="36" alt=""><img src="img/bar-right.png" width="350" height="36" alt=""></div>
+</div>
+<div class="show rev"><img src="img/vice-settings.png" width="1518" height="1198" alt="VICE Settings: Machine"><div class="f1"><h3>Settings window</h3><p class="mac">Like System Settings</p><p>Searchable pages with icons. Changes are saved automatically.</p></div></div>
+<div class="show"><img src="img/vice-vsid.png" width="1638" height="1118" alt="VSID: Flash Gordon, Rob Hubbard"><div class="f1"><h3>VSID, the SID player</h3><p class="mac">With a graphical interface</p><p>Playlist, downloadable HVSC collection, seeking, waveform and a mini player.</p></div></div>
+<div class="show rev"><img src="img/vice-monitor.png" width="1438" height="1014" alt="C64 (x64sc) Monitor"><div class="f1"><h3>Monitor</h3><p class="mac">Its own macOS window</p><p>Buttons for stepping, registers and memory, command history, adjustable font and colours.</p></div></div>
+<div class="show"><img src="img/vice-tape.png" width="2078" height="1214" alt="VICE: Attach a tape image"><div class="f1"><h3>Disks, tapes and cartridges</h3><p class="mac">Drag and drop</p><p>See what is inside an image before you load it, and start programs on disks and tapes straight from there. Every drive has its own fliplist.</p></div></div>
+<div class="hun">
+<div><h3>Keyboard and joysticks</h3><p>Hungarian keymap with the original key positions for the C64, SuperCPU, DTV, Plus/4 and C16. Shortcuts can be changed, and controllers can be connected while the emulator runs.</p></div>
+<div class="kb" role="img" aria-label="C64: P @ * ↑ RESTORE, L : ; = RETURN"><div><i>O</i><i>P</i><i class="hi">@</i><i class="hi">*</i><i>↑</i><i class="w">RESTORE</i></div><div><i>K</i><i>L</i><i class="hi">:</i><i class="hi">;</i><i class="hi">=</i><i class="w">RETURN</i></div></div>
+</div>
+</div></section>
+
+<style>
+.st{background:var(--blue)}
+.st .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 64px}
+.st ol{padding:0;list-style:none;display:grid;gap:24px}
+.st li p{color:#dcddff}
+.way{margin-top:16px;padding-top:14px;border-top:2px solid #5a5cc4}.way h4{margin:0 0 4px;font:400 22px/1.2 'Jersey 15',sans-serif;color:var(--sun)}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--night);padding:8px 8px 8px 18px;margin-top:10px}
+.cmd code{flex:1;font:18px ui-monospace,Menlo,monospace;color:#fff}
+.cmd button{font:400 20px 'Jersey 15',monospace;min-height:44px;padding:0 18px;border:0;background:var(--sky);color:var(--night);cursor:pointer}
+@media(max-width:800px){.st .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band st" id="start"><div class="in">
+<div><h2>First start</h2>
+<p class="lead" style="margin-top:14px">The applications are not notarized by Apple, so they have to be allowed once after downloading.</p></div>
+<ol>
+<li><h3>Unzip the download</h3><p>Double-click it in the Finder.</p></li>
+<li><h3>Allow it in the Terminal or in the security settings</h3><p>Use whichever you prefer, and only with the copy you got from here.</p>
+<div class="way"><h4>Terminal, for all programs at once</h4><p>Paste this, drag the unzipped folder after it and press Return. It removes the macOS download mark from the files.</p>
+<div class="cmd"><code>xattr -cr </code><button id="copy" type="button">Copy</button></div></div>
+<div class="way"><h4>Security settings, one program at a time</h4><p>Try to open the program and close the warning. Then go to System Settings → Privacy &amp; Security, scroll down, click Open Anyway and enter your password. The button stays there for about an hour after you tried.</p></div></li>
+<li><h3>Start it</h3><p>Move the applications wherever you like, for example to Applications.</p></li>
+</ol>
+</div></section>
+
+<style>
+.ab{background:var(--deep)}
+.ab .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.ab p{margin-top:14px;max-width:60ch;color:#dcddff}
+footer{padding:28px max(5vw,18px);color:var(--sky);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:800px){.ab .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ab" id="about"><div class="in">
+<div><h2>r3Silic<span style="color:var(--sun)">0</span>n</h2><p>Retro software in its best form. For today’s Macs and for the original hardware.</p><p><a href="https://github.com/r3Silic0n">github.com/r3Silic0n</a></p></div>
+<div><h2>VICE is the work of the VICE team</h2><p>This is an unofficial version, so please report its problems to us on GitHub, not to them. Free software under the GNU GPL, version 2 or later.</p><p class="src"><a href="https://github.com/r3Silic0n/Vice-MacOS">Source code</a><a href="https://github.com/r3Silic0n/Vice-MacOS/issues">Report a problem</a><a href="https://vice-emu.sourceforge.io/">The official VICE site</a></p></div>
+</div></section>
+</main>
+<footer><div class="in"><span>© 2026 r3Silic0n</span><span>Not affiliated with Commodore or Apple.</span></div></footer>
+
+<script>
+{
+// The download button appears by itself once this repository is public and has a published release with a .zip.
+const REPO='r3Silic0n/Vice-MacOS';
+
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('xattr -cr ');
+  copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy',1500)}catch{}});
+
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{
+  const z=r?.assets?.find(a=>/\.zip$/i.test(a.name));if(!z)return;
+  const a=document.createElement('a'),n=document.createElement('span'),mb=(z.size/1048576).toFixed(1),c=z.download_count;
+  a.className='btn';a.href=z.browser_download_url;a.textContent='Download';
+  n.className='need';n.textContent=`${r.tag_name} · ${mb} MB · ${c} download${c===1?'':'s'}`;
+  document.getElementById('get').replaceChildren(a,n);
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
