@@ -11,6 +11,14 @@
 <meta property="og:image" content="https://r3silic0n.github.io/vice/img/vice-macbook-2.jpg">
 <meta name="theme-color" content="#2b2d91">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2d91' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe873' d='M2 1h4v1H2zM5 2h1v1H5zM3 3h3v1H3zM5 4h1v2H5zM2 6h4v1H2z'/%3E%3C/svg%3E">
+<script>
+// A reload starts at the top: no old scroll position, no section left in the address. Links like #start still work.
+try{history.scrollRestoration='manual';
+  if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+    if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+    addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}),{once:true});
+  }}catch{}
+</script>
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:dark;--blue:#2b2d91;--deep:#17184f;--night:#0e0f33;--sky:#b4b6ff;--ink:#fff;--sun:#ffe873}
@@ -23,6 +31,7 @@ h1{font-size:clamp(44px,6.2vw,74px);line-height:.98;text-wrap:balance}
 h2{font-size:clamp(36px,4.2vw,50px);line-height:1.1;text-wrap:balance}
 h3{font-size:28px;line-height:1.2}
 a{color:var(--sun)}
+[tabindex="-1"]:focus{outline:0}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
 .in{max-width:1160px;margin:auto}
@@ -178,6 +187,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 {
 // The download button appears by itself once this repository is public and has a published release with a .zip.
 const REPO='r3Silic0n/Vice-MacOS';
+
+// The menu scrolls to the section and leaves the address as it is.
+document.querySelectorAll('header a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();t.scrollIntoView();t.tabIndex=-1;t.focus({preventScroll:true})}));
 
 const copy=document.getElementById('copy');
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('xattr -cr ');
