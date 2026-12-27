@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Version history – VICE for macOS</title>
+<meta name="description" content="Every change of VICE for macOS, with the released versions marked.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b2d91">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#17184f;color:#fff;font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+h1,h2,h3,nav,.logo{font-family:'Jersey 15','IBM Plex Sans',monospace;font-weight:400;line-height:1.1}
+a{color:#ffe873}a:focus-visible{outline:3px solid #ffe873;outline-offset:3px}
+header{background:#2b2d91;padding:0 max(5vw,18px) 40px}
+.in{max-width:860px;margin:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px 0 36px}
+.logo{font-size:34px;line-height:44px;color:#fff;text-decoration:none}.logo b{color:#ffe873;font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:23px}nav a{color:#fff;line-height:44px;text-decoration:none}nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
+h1{margin:0;font-size:clamp(42px,6vw,60px)}header p{margin:12px 0 0;color:#dcddff;max-width:62ch}
+main{padding:40px max(5vw,18px) 72px}
+strong{font-weight:600}
+.rel{margin:44px 0 18px;padding:12px 18px;background:#2b2d91;font-size:20px;display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between}#list>.rel:first-child{margin-top:0}
+.rel strong{color:#ffe873}.rel a{font-size:17px}
+.day{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:0 20px;padding:14px 0;border-top:1px solid #3f42a8}.rel+.day{border:0}
+.day time{color:#b4b6ff}.day ul{margin:0;padding:0;list-style:none}.day li+li{margin-top:12px}
+#src{color:#b4b6ff;font-size:15px;margin-top:40px}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="top"><a class="logo" href="index.html">r3Silic<b>0</b>n</a><nav aria-label="Menu"><a href="index.html">VICE</a><a href="whats-new.html">What’s new</a><a href="history.html" aria-current=page>Version history</a></nav></div>
+<h1>Version history</h1><p>Every change, the newest first. <strong>Released versions are in bold.</strong></p></div></header>
+<main><div class="in">
+<div id="list"><p>Loading the list… It is also <a href="https://github.com/r3Silic0n/Vice-MacOS/blob/main/macos/README.txt">on GitHub</a>.</p></div>
+<p id="src"></p>
+</div></main>
+<script>
+{
+// The list is the CHANGES part of macos/README.txt in the repository. history.txt is a copy for when GitHub can't be reached.
+// A line "2026-12-26  RELEASE v3.11-261226, macOS build 261226.8" stands above the changes that came out with that version.
+const REPO='r3Silic0n/Vice-MacOS',FILE=`https://github.com/${REPO}/blob/main/macos/README.txt`;
+const el=(n,t,c)=>{const e=document.createElement(n);if(t)e.textContent=t;if(c)e.className=c;return e};
+const link=(t,h)=>{const a=el('a',t);a.href=h;return a};
+const parse=t=>{
+  const out=[];let on=false;
+  for(const l of t.split(/\r?\n/)){
+    if(l==='CHANGES'){on=true;continue}
+    if(on&&/^[A-Z][A-Z ]+$/.test(l))break;
+    if(!on)continue;
+    const m=l.match(/^(\d{4}-\d\d-\d\d)  (.+)/);
+    if(m)out.push({d:m[1],t:m[2].trim()});else if(l.trim()&&out.length)out[out.length-1].t+=' '+l.trim();
+  }
+  return out};
+const date=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const show=(items,live)=>{
+  const box=document.getElementById('list'),f=[];let day,ul;
+  if(!/^RELEASE /.test(items[0].t)){const r=el('div','','rel');r.append(el('span','Not released yet'));f.push(r)}
+  for(const i of items){
+    const m=i.t.match(/^RELEASE (\S+?),?(?: (.+))?$/);
+    if(m){const r=el('div','','rel');r.append(el('strong',m[1]+(m[2]?', '+m[2]:'')),link('Download',`https://github.com/${REPO}/releases/tag/${encodeURIComponent(m[1])}`));f.push(r);day='';continue}
+    if(i.d!==day){day=i.d;const s=el('div','','day'),t=el('time',date(day));t.dateTime=day;ul=el('ul');s.append(t,ul);f.push(s)}
+    ul.append(el('li',i.t));
+  }
+  box.replaceChildren(...f);
+  document.getElementById('src').append(live?'From ':'Saved copy, the newest list is in ',link('macos/README.txt',FILE),' on GitHub.');
+};
+const get=u=>fetch(u).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const p=parse(t);return p.length?p:Promise.reject()});
+get(`https://raw.githubusercontent.com/${REPO}/main/macos/README.txt`).then(p=>show(p,true),()=>get('history.txt').then(p=>show(p,false)))
+  .catch(()=>{document.getElementById('list').firstChild.replaceChildren('The list can be read ',link('on GitHub',FILE),'.')});
+}
+</script>
+</body>
+</html>
