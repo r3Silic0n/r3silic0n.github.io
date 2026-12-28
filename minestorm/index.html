@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mine Storm for the Plus/4 – r3Silic0n</title>
+<meta name="description" content="The game built into the Vectrex, on the Commodore Plus/4: free, in 6502 assembly.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Mine Storm for the Plus/4 – r3Silic0n">
+<meta property="og:description" content="The game built into the Vectrex, on the Commodore Plus/4: free, in 6502 assembly.">
+<meta property="og:image" content="https://r3silic0n.github.io/minestorm/img/game.png">
+<meta name="theme-color" content="#000000">
+<script>
+// A reload starts at the top, as on the other pages.
+try{history.scrollRestoration='manual';
+  if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+    if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+    addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}),{once:true});
+  }}catch{}
+</script>
+<link rel="stylesheet" href="../vice/fonts.css">
+<style>
+:root{color-scheme:dark;--sun:#ffe873}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:#000;color:#fff;font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3,nav,.logo,.btn{font-family:'Jersey 15','IBM Plex Sans',monospace;font-weight:400;line-height:1.05}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+a{color:var(--sun)}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding:clamp(48px,7vw,92px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(44px,6vw,76px);text-wrap:balance}h2{font-size:clamp(34px,4vw,48px);text-wrap:balance}h3{font-size:28px;margin-bottom:6px}
+.logo{font-size:34px;line-height:44px;color:#fff;text-decoration:none;margin-right:auto}.logo b{color:var(--sun);font-weight:400}
+.btn{display:inline-block;font-size:27px;padding:15px 24px;background:var(--sun);color:#0e0f33;text-decoration:none}
+.btn.wait{background:none;color:#fff;box-shadow:inset 0 0 0 2px #8a8a8a}
+footer{padding:28px max(5vw,18px);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+p,li{max-width:64ch}
+header{padding:0 max(5vw,18px)}header .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding:14px 0}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:23px}nav a{color:#fff;line-height:44px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{padding-top:clamp(20px,3vw,44px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,4vw,56px);align-items:center}
+.txt{display:grid;gap:20px}.lead{font-size:19px;color:#dedede}.need{color:#b9b9b9;font-size:16px}
+.get{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.src{display:flex;flex-wrap:wrap;gap:0 24px}.src a{line-height:44px}
+.screen{border:2px solid #fff;line-height:0}.screen video,.screen img,.shots img{display:block;width:100%;height:auto;image-rendering:pixelated}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="../">r3Silic<b>0</b>n</a><nav aria-label="Menu"><a href="#mines">Mines</a><a href="#play">How to play</a><a href="#run">Run it</a><a href="#about">About</a></nav></div></header>
+<main>
+<section class="band hero" id="top"><div class="in">
+<div class="txt">
+<h1>Mine Storm for the Commodore Plus/4</h1>
+<p class="lead">The game built into the Vectrex, rewritten in 6502 assembly. It follows the rules of the original as closely as the machine allows.</p>
+<div class="get" id="get"><a class="btn" href="MineStorm.zip" download>Download</a><span class="need">Version 1.03 · 27 KB</span></div>
+<p class="need">For a Plus/4 with 64 KB, or an emulator. Free, not for sale.</p>
+</div>
+<div class="screen"><video id="film" src="img/game.mp4" poster="img/game.png" width="960" height="600" muted loop autoplay playsinline aria-label="Mine field 28 on the Plus/4"></video></div>
+</div></section>
+
+<style>
+.orig{padding-top:0}.orig .in{border-top:2px solid #fff;padding-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,4vw,56px);align-items:center}
+.orig b{font:400 clamp(84px,10vw,128px)/.85 'Jersey 15',monospace;color:var(--sun)}
+.orig p{font-size:19px}
+@media(max-width:560px){.orig .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band orig"><div class="in"><b>81%</b><p>That is what critics give the original on average, according to <a href="https://www.mobygames.com/game/12443/mine-storm/">MobyGames</a>. In 1982 it came built into every Vectrex: a fast shooter in the spirit of Asteroids, drawn in razor-sharp lines. It is still remembered as one of the best games ever to ship inside a console.</p></div></section>
+
+<style>
+.mines{background:#fff;color:#000}
+.mines .in{display:grid;gap:32px}
+table{border-collapse:collapse;width:100%}
+thead th{font:400 23px 'Jersey 15',monospace;text-align:right;padding:0 0 10px}thead th:first-child{text-align:left}
+tbody th{text-align:left;font-weight:400;display:flex;align-items:center;gap:24px;padding:16px 0}
+tbody tr{border-top:2px solid #000}
+tbody th svg{width:calc(var(--w)*2px);flex:none;margin:0 calc((56px - var(--w)*2px)/2)}
+tbody b{display:block;font:400 28px/1.1 'Jersey 15',monospace}
+td{text-align:right;font:400 34px/1 'Jersey 15',monospace;width:15%}
+.extra{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:center}.extra>p{display:flex;align-items:center;gap:20px}.extra svg{width:calc(var(--w)*2px);flex:none}
+.extra .fb{width:24px}
+.extra b{font:400 34px/1 'Jersey 15',monospace}
+@media(max-width:640px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:16px}tbody th{grid-column:1/-1;gap:16px}td{width:auto;text-align:left;font-size:30px}td::before{content:attr(data-l);display:block;font:15px/1.4 'IBM Plex Sans',sans-serif}}
+</style>
+<section class="band mines" id="mines"><div class="in">
+<h2>Four kinds of mines</h2>
+<table><thead><tr><th scope="col">Mine</th><th scope="col">Large</th><th scope="col">Medium</th><th scope="col">Small</th></tr></thead><tbody>
+<tr><th scope="row"><svg viewBox="0 0 27 25" style="--w:27" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M25 0h1v1h-1zM26 0h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM22 4h1v1h-1zM3 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM21 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM20 6h1v1h-1zM5 7h1v1h-1zM19 7h1v1h-1zM6 8h1v1h-1zM18 8h1v1h-1zM7 9h1v1h-1zM17 9h1v1h-1zM8 10h1v1h-1zM16 10h1v1h-1zM8 11h1v1h-1zM16 11h1v1h-1zM9 12h1v1h-1zM15 12h1v1h-1zM9 13h1v1h-1zM15 13h1v1h-1zM9 14h1v1h-1zM15 14h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM10 17h1v1h-1zM14 17h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM12 23h1v1h-1zM12 24h1v1h-1z"/></svg><span><b>Dumb</b>Drifts in a straight line</span></th><td data-l="Large">100</td><td data-l="Medium">135</td><td data-l="Small">200</td></tr>
+<tr><th scope="row"><svg viewBox="0 0 21 21" style="--w:21" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM20 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM3 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM17 5h1v1h-1zM4 6h1v1h-1zM10 6h1v1h-1zM16 6h1v1h-1zM4 7h1v1h-1zM16 7h1v1h-1zM5 8h1v1h-1zM15 8h1v1h-1zM5 9h1v1h-1zM15 9h1v1h-1zM6 10h1v1h-1zM14 10h1v1h-1zM5 11h1v1h-1zM15 11h1v1h-1zM5 12h1v1h-1zM15 12h1v1h-1zM4 13h1v1h-1zM16 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM16 14h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM0 20h1v1h-1zM20 20h1v1h-1z"/></svg><span><b>Magnetic</b>Follows your ship</span></th><td data-l="Large">500</td><td data-l="Medium">535</td><td data-l="Small">600</td></tr>
+<tr><th scope="row"><svg viewBox="0 0 17 17" style="--w:17" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM16 2h1v1h-1zM1 3h1v1h-1zM15 3h1v1h-1zM1 4h1v1h-1zM15 4h1v1h-1zM1 5h1v1h-1zM15 5h1v1h-1zM2 6h1v1h-1zM15 6h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM8 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM15 12h1v1h-1zM1 13h1v1h-1zM15 13h1v1h-1zM0 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM15 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1z"/></svg><span><b>Fireball</b>Fires at you when destroyed</span></th><td data-l="Large">325</td><td data-l="Medium">360</td><td data-l="Small">425</td></tr>
+<tr><th scope="row"><svg viewBox="0 0 21 21" style="--w:21" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M8 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM5 7h1v1h-1zM15 7h1v1h-1zM4 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM3 9h1v1h-1zM19 9h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1zM18 10h1v1h-1zM1 11h1v1h-1zM17 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM16 12h1v1h-1zM5 13h1v1h-1zM15 13h1v1h-1zM6 14h1v1h-1zM14 14h1v1h-1zM7 15h1v1h-1zM13 15h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM12 20h1v1h-1z"/></svg><span><b>Magnetic fireball</b>Does both</span></th><td data-l="Large">750</td><td data-l="Medium">785</td><td data-l="Small">850</td></tr>
+</tbody></table>
+<div class="extra"><p><svg viewBox="0 0 62 16" style="--w:62" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM39 0h1v1h-1zM40 0h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM41 1h1v1h-1zM42 1h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM35 2h1v1h-1zM36 2h1v1h-1zM37 2h1v1h-1zM38 2h1v1h-1zM43 2h1v1h-1zM44 2h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM23 3h1v1h-1zM38 3h1v1h-1zM45 3h1v1h-1zM46 3h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM23 4h1v1h-1zM38 4h1v1h-1zM47 4h1v1h-1zM48 4h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM23 5h1v1h-1zM38 5h1v1h-1zM49 5h1v1h-1zM50 5h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM41 6h1v1h-1zM42 6h1v1h-1zM43 6h1v1h-1zM44 6h1v1h-1zM51 6h1v1h-1zM52 6h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM37 7h1v1h-1zM40 7h1v1h-1zM43 7h1v1h-1zM44 7h1v1h-1zM53 7h1v1h-1zM54 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM35 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM39 8h1v1h-1zM40 8h1v1h-1zM42 8h1v1h-1zM44 8h1v1h-1zM45 8h1v1h-1zM46 8h1v1h-1zM55 8h1v1h-1zM56 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM25 9h1v1h-1zM36 9h1v1h-1zM40 9h1v1h-1zM42 9h1v1h-1zM43 9h1v1h-1zM47 9h1v1h-1zM48 9h1v1h-1zM49 9h1v1h-1zM50 9h1v1h-1zM51 9h1v1h-1zM52 9h1v1h-1zM57 9h1v1h-1zM58 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM39 10h1v1h-1zM41 10h1v1h-1zM42 10h1v1h-1zM53 10h1v1h-1zM54 10h1v1h-1zM55 10h1v1h-1zM56 10h1v1h-1zM57 10h1v1h-1zM58 10h1v1h-1zM59 10h1v1h-1zM60 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM39 11h1v1h-1zM40 11h1v1h-1zM42 11h1v1h-1zM59 11h1v1h-1zM60 11h1v1h-1zM61 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM38 12h1v1h-1zM40 12h1v1h-1zM41 12h1v1h-1zM56 12h1v1h-1zM57 12h1v1h-1zM58 12h1v1h-1zM59 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM38 13h1v1h-1zM40 13h1v1h-1zM41 13h1v1h-1zM52 13h1v1h-1zM53 13h1v1h-1zM54 13h1v1h-1zM55 13h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM42 14h1v1h-1zM43 14h1v1h-1zM44 14h1v1h-1zM48 14h1v1h-1zM49 14h1v1h-1zM50 14h1v1h-1zM51 14h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM45 15h1v1h-1zM46 15h1v1h-1zM47 15h1v1h-1z"/></svg><span><b>1000</b><br>The minelayer</span></p><p><svg class="fb" viewBox="0 0 3 3" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM2 0h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1z"/></svg><span><b>110</b><br>A fireball shot down</span></p></div>
+</div></section>
+
+<style>
+.play .in{display:grid;gap:44px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 72px}
+.two ul{padding-left:1.2em}.two li+li{margin-top:10px}
+.keys div{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:0 14px;padding:11px 0;border-top:1px solid #6b6b6b}
+.keys dt{font:400 23px/1.3 'Jersey 15',monospace}.keys .h{border:0;color:#b9b9b9}.keys .h dd{font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.shots figure{margin:0}.shots img{border:2px solid #fff}
+figcaption{color:#b9b9b9;font-size:15px;margin-top:8px}
+@media(max-width:860px){.two,.shots{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band play" id="play"><div class="in">
+<h2>How to play</h2>
+<div class="two">
+<ul>
+<li>Every field starts with 28 seeds, shown as dots. Four of them hatch into large mines.</li>
+<li>Shoot a large mine and two medium ones hatch elsewhere on the field. Each of those leaves two small ones.</li>
+<li>Destroy every mine to clear the field. When no seeds are left, the minelayer comes and drops new ones, unless you are quick enough.</li>
+<li>Hyperspace moves your ship to a random place, and the place may not be safe.</li>
+<li>You start with five ships and earn an extra one after every fourth field.</li>
+<li>Two players can take turns.</li>
+</ul>
+<dl class="keys">
+<div class="h"><dt></dt><dd>Joystick</dd><dd>Keyboard</dd></div>
+<div><dt>Rotate</dt><dd>left, right</dd><dd>cursor left, right</dd></div>
+<div><dt>Thrust</dt><dd>up</dd><dd>cursor up</dd></div>
+<div><dt>Fire</dt><dd>fire button</dd><dd>Shift</dd></div>
+<div><dt>Hyperspace</dt><dd>down</dd><dd>cursor down</dd></div>
+</dl>
+</div>
+<div class="shots"><figure><img src="img/menu.png" width="640" height="400" alt="Mine Storm menu"><figcaption>Menu, over a moving starfield</figcaption></figure><figure><img src="img/busy.png" width="960" height="600" alt="A field full of mines, one of them exploding"><figcaption>A busy moment on the first field</figcaption></figure></div>
+</div></section>
+
+<style>
+.run{background:#1c1c1c}
+.run .two{margin-top:28px}.run pre{margin:14px 0 0;background:#000;padding:14px 18px;font:400 25px/1.3 VT323,monospace;overflow-x:auto}
+</style>
+<section class="band run" id="run"><div class="in">
+<h2>Run it</h2>
+<div class="two">
+<div><h3>On a Plus/4</h3><p>Unzip the download, copy the program to a disk, load it and type RUN. It needs the full 64 KB.</p><pre>LOAD"MINESTORM",8
+RUN</pre></div>
+<div><h3>In an emulator</h3><p>Unzip the download and open the program in VICE (xplus4) or Yape. On a Mac you can use our <a href="../vice/">VICE for macOS</a>: drop the file on the xplus4 window and it starts.</p></div>
+</div>
+</div></section>
+
+<style>
+.ab .two p+p,.ab ul{margin-top:12px}.ab h2{margin-bottom:14px}
+footer{background:#1c1c1c;color:#b9b9b9}
+</style>
+<section class="band ab" id="about"><div class="in two">
+<div><h2>What is different from the Vectrex</h2>
+<ul>
+<li>A landscape bitmap instead of an upright vector screen, so all lines are equally bright.</li>
+<li>The two voices of the TED chip imitate the original sounds.</li>
+<li>The last seeds hatch sooner, so you wait less.</li>
+<li>The splash screen, menu and instructions are new.</li>
+</ul></div>
+<div><h2>Credits</h2>
+<p>Original game: John Hall, GCE, 1982. Plus/4 version: Csaba Virag, 2026, with programming assistance from Claude by Anthropic.</p>
+<p>Mine Storm and the Vectrex are the property of Jay Smith (Smith Engineering), who allowed the built-in games to be shared for non-commercial use. This is a non-commercial fan project: share it freely, but don’t sell it.</p></div>
+</div></section>
+</main>
+<footer><div class="in"><span>© 2026 r3Silic0n</span><span>Not affiliated with Commodore.</span></div></footer>
+<script>
+{
+const v=document.getElementById('film');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();v.controls=true}
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();t.scrollIntoView()}));
+}
+</script>
+</body>
+</html>

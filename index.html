@@ -3,11 +3,52 @@
 <head>
 <meta charset="utf-8">
 <title>r3Silic0n</title>
+<meta name="description" content="Retro software in its best form, for today’s Macs and for the original hardware.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Only one project is public yet, so the main page leads to it. Replace this file with the list of projects later. -->
-<meta http-equiv="refresh" content="0; url=vice/">
-<link rel="canonical" href="https://r3silic0n.github.io/vice/">
-<style>body{margin:0;padding:24px;background:#2b2d91;color:#fff;font:18px/1.5 system-ui,sans-serif}a{color:#ffe873}</style>
+<meta property="og:title" content="r3Silic0n">
+<meta property="og:description" content="Retro software in its best form, for today’s Macs and for the original hardware.">
+<meta property="og:image" content="https://r3silic0n.github.io/vice/img/vice-macbook-2.jpg">
+<meta name="theme-color" content="#2b2d91">
+<script>
+// A reload starts at the top, as on the other pages.
+try{history.scrollRestoration='manual';
+  if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+    if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+    addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}),{once:true});
+  }}catch{}
+</script>
+<link rel="stylesheet" href="vice/fonts.css">
+<style>
+:root{color-scheme:dark;--sun:#ffe873}
+body{margin:0;background:#0e0f33;color:#fff;font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3,nav,.logo,.btn{font-family:'Jersey 15','IBM Plex Sans',monospace;font-weight:400;line-height:1.05}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+a{color:var(--sun)}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding:clamp(48px,7vw,92px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(44px,6vw,76px);text-wrap:balance}h2{font-size:clamp(34px,4vw,48px);text-wrap:balance}h3{font-size:28px;margin-bottom:6px}
+.logo{font-size:34px;line-height:44px;color:#fff;text-decoration:none;margin-right:auto}.logo b{color:var(--sun);font-weight:400}
+.btn{display:inline-block;font-size:27px;padding:15px 24px;background:var(--sun);color:#0e0f33;text-decoration:none}
+.btn.wait{background:none;color:#fff;box-shadow:inset 0 0 0 2px #8a8a8a}
+footer{padding:28px max(5vw,18px);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+header{background:#2b2d91;padding:clamp(40px,7vw,88px) max(5vw,18px) clamp(36px,5vw,64px)}
+h1 b{color:var(--sun);font-weight:400}header p{margin-top:14px;font-size:21px;color:#dcddff;max-width:46ch}
+main .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.p{display:grid;grid-template-rows:auto 1fr;background:#2b2d91;color:#fff;text-decoration:none}.p.m{background:#000;box-shadow:inset 0 0 0 2px #fff}
+.p img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}.p.m img{image-rendering:pixelated;padding:2px 2px 0}
+.p div{padding:22px 24px 26px}.p h2{text-decoration:none}.p p{margin:8px 0 14px;color:#e4e4f7}.p span{color:var(--sun);text-decoration:underline}
+.p:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+footer{color:#b4b6ff}
+@media(max-width:760px){main .in{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
-<body><a href="vice/">VICE for macOS</a></body>
+<body>
+<header><div class="in"><h1>r3Silic<b>0</b>n</h1><p>Retro software in its best form. For today’s Macs and for the original hardware.</p></div></header>
+<main class="band"><div class="in">
+<!-- One card for each public project, the newest first. -->
+<a class="p m" href="minestorm/"><img src="minestorm/img/game.png" width="960" height="600" alt=""><div><h2>Mine Storm</h2><p>The game built into the Vectrex, for the Commodore Plus/4.</p><span>See the game</span></div></a>
+<a class="p" href="vice/"><img src="vice/img/vice-macbook-2.jpg" width="1536" height="1024" alt=""><div><h2>VICE for macOS</h2><p>The Commodore emulators with a native Mac interface, for Apple Silicon.</p><span>See the emulators</span></div></a>
+</div></main>
+<footer><div class="in"><span>© 2026 r3Silic0n</span><a href="https://github.com/r3Silic0n">github.com/r3Silic0n</a></div></footer>
+</body>
 </html>
