@@ -197,11 +197,13 @@ const copy=document.getElementById('copy');
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('xattr -cr ');
   copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy',1500)}catch{}});
 
-fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{
-  const z=r?.assets?.find(a=>/\.zip$/i.test(a.name));if(!z)return;
-  const a=document.createElement('a'),n=document.createElement('span'),mb=(z.size/1048576).toFixed(1),c=z.download_count;
+// The button leads to the latest release, the number is that of all releases together.
+const api=p=>fetch(`https://api.github.com/repos/${REPO}/releases${p}`).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([api('/latest'),api('?per_page=100')]).then(([r,all])=>{
+  const zip=a=>/\.zip$/i.test(a.name),z=r?.assets?.find(zip);if(!z)return;
+  const a=document.createElement('a'),n=document.createElement('span'),mb=(z.size/1048576).toFixed(1),c=all?.flatMap(x=>x.assets).filter(zip).reduce((t,a)=>t+a.download_count,0);
   a.className='btn';a.href=z.browser_download_url;a.textContent='Download';
-  n.className='need';n.textContent=`${r.tag_name} · ${mb} MB · ${c} download${c===1?'':'s'}`;
+  n.className='need';n.textContent=`${r.tag_name} · ${mb} MB${c?` · ${c} download${c===1?'':'s'} in total`:''}`;
   document.getElementById('get').replaceChildren(a,n);
 }).catch(()=>{});
 }
