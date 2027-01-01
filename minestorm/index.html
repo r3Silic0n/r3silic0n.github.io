@@ -50,7 +50,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:23px}nav a{color:#fff;line-
 <div class="txt">
 <h1>Mine Storm for the Commodore Plus/4</h1>
 <p class="lead">The game built into the Vectrex, rewritten in 6502 assembly. It follows the rules of the original as closely as the machine allows.</p>
-<div class="get" id="get"><a class="btn" href="MineStorm.zip" download>Download</a><span class="need">Version 1.03 · 27 KB</span></div>
+<div class="get" id="get"><a class="btn" href="https://github.com/r3Silic0n/r3silic0n.github.io/releases/download/minestorm-1.03/MineStorm.zip">Download</a><span class="need">Version 1.03 · 27 KB</span></div>
 <p class="need">For a Plus/4 with 64 KB, or an emulator. Free, not for sale.</p>
 </div>
 <div class="screen"><video id="film" src="img/game.mp4" poster="img/game.png" width="960" height="600" muted loop autoplay playsinline aria-label="Mine field 28 on the Plus/4"></video></div>
@@ -160,6 +160,16 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pau
 document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   const t=document.querySelector(a.getAttribute('href'));if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();t.scrollIntoView()}));
+
+// The releases tagged minestorm-<version> in the repository of this site: the newest is the download, the number is that of all together.
+// If GitHub can't be asked, the link and text in the page stay.
+fetch('https://api.github.com/repos/r3Silic0n/r3silic0n.github.io/releases?per_page=100').then(r=>r.ok?r.json():[]).then(all=>{
+  const zip=a=>/\.zip$/i.test(a.name),mine=all.filter(r=>/^minestorm-/.test(r.tag_name)&&!r.prerelease&&r.assets.some(zip))
+    .sort((a,b)=>b.published_at.localeCompare(a.published_at));if(!mine.length)return;
+  const z=mine[0].assets.find(zip),c=mine.flatMap(r=>r.assets).filter(zip).reduce((t,a)=>t+a.download_count,0);
+  document.querySelector('#get a').href=z.browser_download_url;
+  document.querySelector('#get .need').textContent=`Version ${mine[0].tag_name.slice(10)} · ${Math.round(z.size/1024)} KB${c?` · ${c} download${c===1?'':'s'} in total`:''}`;
+}).catch(()=>{});
 }
 </script>
 </body>
